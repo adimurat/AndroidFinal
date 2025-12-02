@@ -41,6 +41,8 @@ class Repository(private val db: AppDatabase) {
     }
 
     fun getUsersFlow(): Flow<List<UserEntity>> = userDao.getUsersFlow()
+    
+    suspend fun getUserById(id: String) = userDao.getUserById(id)
 
     // Messages
     suspend fun sendMessage(userId: String, text: String, sentByCurrent: Boolean) {
@@ -51,4 +53,9 @@ class Repository(private val db: AppDatabase) {
     }
 
     fun getMessagesFlow(userId: String) = msgDao.getMessagesFlow(userId)
+
+    // Chats
+    suspend fun getChatUserIds(): List<String> = msgDao.getChatUserIds()
+    
+    suspend fun getLastMessage(userId: String) = msgDao.getLastMessage(userId)
 }

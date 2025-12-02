@@ -1,4 +1,4 @@
-package com.example.linguaconnect.ui
+package com.example.linguaconnect.ui.chat
 
 import android.view.LayoutInflater
 import android.view.View
@@ -42,3 +42,4 @@ class MessageAdapter(private val currentUserId: String) :
         holder.bind(getItem(position))
     }
 }
+

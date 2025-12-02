@@ -1,4 +1,4 @@
-package com.example.linguaconnect.ui
+package com.example.linguaconnect.ui.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -11,14 +11,12 @@ import kotlinx.coroutines.launch
 
 class UsersViewModel(private val repository: Repository) : ViewModel() {
 
-
     val users: StateFlow<List<UserEntity>> = repository.getUsersFlow()
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.Companion.WhileSubscribed(5000),
             initialValue = emptyList()
         )
-
 
     fun refresh() {
         viewModelScope.launch {
@@ -30,3 +28,4 @@ class UsersViewModel(private val repository: Repository) : ViewModel() {
         }
     }
 }
+

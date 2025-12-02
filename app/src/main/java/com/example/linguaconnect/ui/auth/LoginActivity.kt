@@ -1,24 +1,20 @@
-package com.example.linguaconnect.ui
+package com.example.linguaconnect.ui.auth
 
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.ViewModelProvider
 import com.example.linguaconnect.R
 import com.example.linguaconnect.data.db.AppDatabase
 import com.example.linguaconnect.data.db.Prefs
 import com.example.linguaconnect.data.repository.Repository
-import com.example.linguaconnect.ui.UsersActivity
-import kotlinx.coroutines.flow.collect
+import com.example.linguaconnect.ui.main.MainNavActivity
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 class LoginActivity : AppCompatActivity() {
-
 
     private lateinit var etEmail: EditText
     private lateinit var etPassword: EditText
@@ -49,7 +45,7 @@ class LoginActivity : AppCompatActivity() {
             viewModel.loginState.collectLatest { state ->
                 when (state) {
                     is LoginViewModel.LoginState.Success -> {
-                        startActivity(Intent(this@LoginActivity, UsersActivity::class.java))
+                        startActivity(Intent(this@LoginActivity, MainNavActivity::class.java))
                         finish()
                     }
                     is LoginViewModel.LoginState.Error -> etPassword.error = state.message
@@ -59,3 +55,4 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 }
+

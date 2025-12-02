@@ -14,4 +14,10 @@ interface MessageDao {
 
     @Query("SELECT * FROM messages WHERE userId = :userId ORDER BY timestamp ASC")
     fun getMessagesFlow(userId: String): Flow<List<MessageEntity>>
+
+    @Query("SELECT DISTINCT userId FROM messages ORDER BY (SELECT MAX(timestamp) FROM messages WHERE userId = messages.userId) DESC")
+    suspend fun getChatUserIds(): List<String>
+
+    @Query("SELECT * FROM messages WHERE userId = :userId ORDER BY timestamp DESC LIMIT 1")
+    suspend fun getLastMessage(userId: String): MessageEntity?
 }

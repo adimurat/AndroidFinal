@@ -1,4 +1,4 @@
-package com.example.linguaconnect.ui
+package com.example.linguaconnect.ui.chat
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -20,3 +20,4 @@ class ChatViewModel(private val repository: Repository, private val userId: Stri
         }
     }
 }
+

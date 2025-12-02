@@ -9,9 +9,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.linguaconnect.data.db.AppDatabase
 import com.example.linguaconnect.data.db.Prefs
-import com.example.linguaconnect.ui.LoginActivity
-import com.example.linguaconnect.ui.RegisterActivity
-import com.example.linguaconnect.ui.UsersActivity
+import com.example.linguaconnect.ui.auth.LoginActivity
+import com.example.linguaconnect.ui.auth.RegisterActivity
+import com.example.linguaconnect.ui.main.MainNavActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -32,8 +32,8 @@ class MainActivity : AppCompatActivity() {
         // Проверяем, залогинен ли пользователь
         val prefs = Prefs(this)
         val nextActivity = if (prefs.isLoggedIn()) {
-            // Если есть пользователь, сразу UsersActivity
-            UsersActivity::class.java
+            // Если есть пользователь, сразу MainNavActivity
+            MainNavActivity::class.java
         } else {
             // Иначе показываем экран регистрации
             RegisterActivity::class.java

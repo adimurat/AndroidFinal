@@ -1,4 +1,4 @@
-package com.example.linguaconnect.ui
+package com.example.linguaconnect.ui.auth
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -43,3 +43,4 @@ class LoginViewModel(
         data class Error(val message: String) : LoginState()
     }
 }
+

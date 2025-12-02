@@ -1,6 +1,4 @@
-package com.example.linguaconnect.ui
-
-
+package com.example.linguaconnect.ui.home
 
 import android.view.LayoutInflater
 import android.view.View

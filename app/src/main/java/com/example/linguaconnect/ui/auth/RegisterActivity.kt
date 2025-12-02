@@ -1,4 +1,4 @@
-package com.example.linguaconnect.ui
+package com.example.linguaconnect.ui.auth
 
 import android.content.Intent
 import android.os.Bundle
@@ -13,12 +13,11 @@ import com.example.linguaconnect.data.db.AppDatabase
 import com.example.linguaconnect.data.db.Prefs
 import com.example.linguaconnect.data.db.entities.UserAccountEntity
 import com.example.linguaconnect.data.repository.Repository
-import kotlinx.coroutines.flow.collect
+import com.example.linguaconnect.ui.main.MainNavActivity
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 class RegisterActivity : AppCompatActivity() {
-
 
     private lateinit var etUsername: EditText
     private lateinit var etEmail: EditText
@@ -59,7 +58,7 @@ class RegisterActivity : AppCompatActivity() {
             viewModel.registerState.collectLatest { state ->
                 when (state) {
                     is RegisterViewModel.RegisterState.Success -> {
-                        startActivity(Intent(this@RegisterActivity, UsersActivity::class.java))
+                        startActivity(Intent(this@RegisterActivity, MainNavActivity::class.java))
                         finish()
                     }
                     is RegisterViewModel.RegisterState.Error -> etEmail.error = state.message

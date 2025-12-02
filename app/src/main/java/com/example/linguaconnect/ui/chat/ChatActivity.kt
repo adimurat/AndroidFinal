@@ -1,4 +1,4 @@
-package com.example.linguaconnect.ui
+package com.example.linguaconnect.ui.chat
 
 import android.os.Bundle
 import android.widget.EditText
@@ -77,3 +77,4 @@ class ChatActivity : AppCompatActivity() {
         }
     }
 }
+
